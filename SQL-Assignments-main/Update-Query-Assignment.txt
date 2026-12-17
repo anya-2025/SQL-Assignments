@@ -1,0 +1,99 @@
+mysql> use assignment;
+Database changed
+
+mysql> DESC students;
++-----------------+-------------+------+-----+---------+-------+
+| Field           | Type        | Null | Key | Default | Extra |
++-----------------+-------------+------+-----+---------+-------+
+| std_id          | int         | YES  |     | NULL    |       |
+| name            | varchar(25) | YES  |     | NULL    |       |
+| course          | char(10)    | YES  |     | NULL    |       |
+| Marks           | int         | YES  |     | NULL    |       |
+| city            | varchar(25) | YES  |     | NULL    |       |
+| addmission_year | int         | YES  |     | NULL    |       |
++-----------------+-------------+------+-----+---------+-------+
+
+mysql> INSERT INTO STUDENTS VALUES(1,"RAHUL","BCA",78,"DELHI",2022),(2,"ANJALI","BBA",85,"MUMBAI",2021),(3,"KARAN","BCA",67,"DELHI",2022),(4,"SNEHA","BCOM",90,"JAIPUR",2020),(5,"ARJUN","BBA",72,"MUMBAI",2021),(6,"MEERA","BCA",88,"DELHI",2023);
+Query OK, 6 rows affected
+Records: 6  Duplicates: 0  Warnings: 0
+
+mysql> select * from students;
++--------+--------+--------+-------+--------+-----------------+
+| std_id | name   | course | Marks | city   | addmission_year |
++--------+--------+--------+-------+--------+-----------------+
+|      1 | RAHUL  | BCA    |    78 | DELHI  |            2022 |
+|      2 | ANJALI | BBA    |    85 | MUMBAI |            2021 |
+|      3 | KARAN  | BCA    |    67 | DELHI  |            2022 |
+|      4 | SNEHA  | BCOM   |    90 | JAIPUR |            2020 |
+|      5 | ARJUN  | BBA    |    72 | MUMBAI |            2021 |
+|      6 | MEERA  | BCA    |    88 | DELHI  |            2023 |
++--------+--------+--------+-------+--------+-----------------+
+
+#ans 1
+mysql> update students set marks= marks+5;
+Query OK, 6 rows affected (0.01 sec)
+Rows matched: 6  Changed: 6  Warnings: 0
+
+mysql> select * from students;
++--------+--------+--------+-------+--------+-----------------+
+| std_id | name   | course | Marks | city   | addmission_year |
++--------+--------+--------+-------+--------+-----------------+
+|      1 | RAHUL  | BCA    |    83 | DELHI  |            2022 |
+|      2 | ANJALI | BBA    |    90 | MUMBAI |            2021 |
+|      3 | KARAN  | BCA    |    72 | DELHI  |            2022 |
+|      4 | SNEHA  | BCOM   |    95 | JAIPUR |            2020 |
+|      5 | ARJUN  | BBA    |    77 | MUMBAI |            2021 |
+|      6 | MEERA  | BCA    |    93 | DELHI  |            2023 |
++--------+--------+--------+-------+--------+-----------------+
+
+ #ans 2
+mysql> update students set city='Pune' where CITY='MUMBAI';
+Query OK, 2 rows affected (0.00 sec)
+Rows matched: 2  Changed: 2  Warnings: 0
+
+mysql> select * from students;
++--------+--------+--------+-------+--------+-----------------+
+| std_id | name   | course | Marks | city   | addmission_year |
++--------+--------+--------+-------+--------+-----------------+
+|      1 | RAHUL  | BCA    |    83 | DELHI  |            2022 |
+|      2 | ANJALI | BBA    |    90 | Pune   |            2021 |
+|      3 | KARAN  | BCA    |    72 | DELHI  |            2022 |
+|      4 | SNEHA  | BCOM   |    95 | JAIPUR |            2020 |
+|      5 | ARJUN  | BBA    |    77 | Pune   |            2021 |
+|      6 | MEERA  | BCA    |    93 | DELHI  |            2023 |
++--------+--------+--------+-------+--------+-----------------+
+
+#ANS 3
+update students set marks= 80 WHERE NAME='KARAN';
+Query OK, 1 row affected (0.00 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> select * from students;
++--------+--------+--------+-------+--------+-----------------+
+| std_id | name   | course | Marks | city   | addmission_year |
++--------+--------+--------+-------+--------+-----------------+
+|      1 | RAHUL  | BCA    |    83 | DELHI  |            2022 |
+|      2 | ANJALI | BBA    |    90 | Pune   |            2021 |
+|      3 | KARAN  | BCA    |    80 | DELHI  |            2022 |
+|      4 | SNEHA  | BCOM   |    95 | JAIPUR |            2020 |
+|      5 | ARJUN  | BBA    |    77 | Pune   |            2021 |
+|      6 | MEERA  | BCA    |    93 | DELHI  |            2023 |
++--------+--------+--------+-------+--------+-----------------+
+
+#ANS 4
+ update students set COURSE="BCA" where STD_ID=5;
+Query OK, 1 row affected (0.00 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> select * from students;
++--------+--------+--------+-------+--------+-----------------+
+| std_id | name   | course | Marks | city   | addmission_year |
++--------+--------+--------+-------+--------+-----------------+
+|      1 | RAHUL  | BCA    |    83 | DELHI  |            2022 |
+|      2 | ANJALI | BBA    |    90 | Pune   |            2021 |
+|      3 | KARAN  | BCA    |    80 | DELHI  |            2022 |
+|      4 | SNEHA  | BCOM   |    95 | JAIPUR |            2020 |
+|      5 | ARJUN  | BCA    |    77 | Pune   |            2021 |
+|      6 | MEERA  | BCA    |    93 | DELHI  |            2023 |
++--------+--------+--------+-------+--------+-----------------+
+

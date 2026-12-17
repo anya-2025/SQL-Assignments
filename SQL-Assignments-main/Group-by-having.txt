@@ -1,0 +1,136 @@
+ select * from emp_detail;
++--------+------------+---------+--------+
+| emp_id | first_name | dept_id | salary |
++--------+------------+---------+--------+
+|      1 | Alice      |      10 |  60000 |
+|      2 | Bob        |      10 |  75000 |
+|      3 | Carol      |      20 |  82000 |
+|      4 | Dave       |      30 |  50000 |
+|      5 | Emma       |      10 |  90000 |
+|      6 | John       |      20 |  70000 |
++--------+------------+---------+--------+
+
+ #ans 1
+mysql> select dept_id,sum(salary) as 'Total Salary' from emp_detail group by dept_id ;
++---------+--------------+
+| dept_id | Total Salary |
++---------+--------------+
+|      10 |       225000 |
+|      20 |       152000 |
+|      30 |        50000 |
++---------+--------------+
+
+mysql> #ans 2
+mysql> select dept_id,Avg(salary) as 'Average Salary' from emp_detail group by dept_id ;
++---------+----------------+
+| dept_id | Average Salary |
++---------+----------------+
+|      10 |     75000.0000 |
+|      20 |     76000.0000 |
+|      30 |     50000.0000 |
++---------+----------------+
+
+#ans 3
+mysql> select dept_id,count(emp_id) from emp_detail group by dept_id having count(emp_id)>2;
++---------+---------------+
+| dept_id | count(emp_id) |
++---------+---------------+
+|      10 |             3 |
++---------+---------------+
+
+ #ans 4
+mysql> select dept_id,sum(salary) as 'Total Salary' from emp_detail group by dept_id having sum(salary)>150000;
++---------+--------------+
+| dept_id | Total Salary |
++---------+--------------+
+|      10 |       225000 |
+|      20 |       152000 |
++---------+--------------+
+
+#ans 5
+mysql> select dept_id, max(salary) as 'Highest salary' from emp_detail group by dept_id;
++---------+----------------+
+| dept_id | Highest salary |
++---------+----------------+
+|      10 |          90000 |
+|      20 |          82000 |
+|      30 |          50000 |
++---------+----------------+
+
+ #ans 6
+mysql> select dept_id, avg(salary) as 'Average salary' from emp_detail group by dept_id having avg(salary)>70000;
++---------+----------------+
+| dept_id | Average salary |
++---------+----------------+
+|      10 |     75000.0000 |
+|      20 |     76000.0000 |
++---------+----------------+
+
+#ans 7
+mysql> select dept_id,count(emp_id) as 'No. of emp' from emp_detail where salary>60000 group by dept_id;
++---------+------------+
+| dept_id | No. of emp |
++---------+------------+
+|      10 |          2 |
+|      20 |          2 |
++---------+------------+
+
+ #ans 8
+mysql> SELECT DEPT_ID, COUNT(*) AS EMP_COUNT, AVG(SALARY) AS 'AVERAGE SALARY' FROM EMP_DETAIL GROUP BY DEPT_ID HAVING COUNT(*)>1 AND AVG(SALARY)>70000;
++---------+-----------+----------------+
+| DEPT_ID | EMP_COUNT | AVERAGE SALARY |
++---------+-----------+----------------+
+|      10 |         3 |     75000.0000 |
+|      20 |         2 |     76000.0000 |
++---------+-----------+----------------+
+
+ #ans 9
+mysql> SELECT DEPT_ID,SUM(SALARY) AS 'TOTAL_SALARY' FROM EMP_DETAIL GROUP BY DEPT_ID ORDER BY TOTAL_SALARY DESC;
++---------+--------------+
+| DEPT_ID | TOTAL_SALARY |
++---------+--------------+
+|      10 |       225000 |
+|      20 |       152000 |
+|      30 |        50000 |
++---------+--------------+
+
+
+ #ans 10
+mysql> SELECT DEPT_ID, MAX(SALARY) AS "MAXIMUM_SALARY" FROM EMP_DETAIL GROUP BY DEPT_ID HAVING MAX(SALARY)<90000;
++---------+----------------+
+| DEPT_ID | MAXIMUM_SALARY |
++---------+----------------+
+|      20 |          82000 |
+|      30 |          50000 |
++---------+----------------+
+
+#ans 11
+mysql> select DEPT_ID ,max(SALARY)-MIN(SALARY) AS 'SALARY_DIFFERENCE' FROM EMP_DETAIL GROUP BY DEPT_ID HAVING MAX(SALARY)-MIN(SALARY)>20000;
++---------+-------------------+
+| DEPT_ID | SALARY_DIFFERENCE |
++---------+-------------------+
+|      10 |             30000 |
++---------+-------------------+
+ #ans 12
+mysql> SELECT DEPT_ID, COUNT(*) AS 'NO_OF_EMP' FROM EMP_DETAIL GROUP BY DEPT_ID HAVING SUM(SALARY) BETWEEN 100000 AND 200000;
++---------+-----------+
+| DEPT_ID | NO_OF_EMP |
++---------+-----------+
+|      20 |         2 |
++---------+-----------+
+
+ #ans 13
+mysql> SELECT DEPT_ID, SUM(SALARY) AS 'TOTAL_SALARY' FROM EMP_DETAIL GROUP BY DEPT_ID ORDER BY TOTAL_SALARY DESC LIMIT 1 OFFSET 1;
++---------+--------------+
+| DEPT_ID | TOTAL_SALARY |
++---------+--------------+
+|      20 |       152000 |
++---------+--------------+
+
+ #ans 14
+mysql> SELECT DEPT_ID, SUM(SALARY) AS 'TOTAL_SALARY' FROM EMP_DETAIL GROUP BY DEPT_ID ORDER BY TOTAL_SALARY DESC LIMIT 1;
++---------+--------------+
+| DEPT_ID | TOTAL_SALARY |
++---------+--------------+
+|      10 |       225000 |
++---------+--------------+

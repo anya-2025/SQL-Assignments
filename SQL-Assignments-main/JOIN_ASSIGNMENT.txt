@@ -1,0 +1,373 @@
+ show databases;
++--------------------+
+| Database           |
++--------------------+
+| assignment         |
+| companydb          |
+| information_schema |
+| mysql              |
+| performance_schema |
+| practice           |
+| sys                |
+| trisha             |
++--------------------+
+
+
+mysql> use companydb;
+Database changed
+
+mysql> show tables;
++---------------------+
+| Tables_in_companydb |
++---------------------+
+| departments         |
+| emp_project         |
+| employees           |
+| projects            |
++---------------------+
+
+
+mysql> select * from departments;
++---------+-----------+----------+
+| dept_id | dept_name | location |
++---------+-----------+----------+
+|       1 | HR        | DELHI    |
+|       2 | IT        | MUMBAI   |
+|       3 | FINANCE   | PUNE     |
+|       4 | MARKETING | BANGLORE |
++---------+-----------+----------+
+
+
+mysql> select * from emp_project;
+Empty set (0.02 sec)
+
+mysql> select * from employees;
++--------+------------+-----------+-----------------+----------+------------+---------+
+| emp_id | first_name | last_name | email           | salary   | hire_date  | dept_id |
++--------+------------+-----------+-----------------+----------+------------+---------+
+|    101 | AMIT       | SHARMA    | amit@gmail.com  | 45000.00 | 2022-01-10 |       2 |
+|    102 | Neha       | Verma     | neha@gmail.com  | 55000.00 | 2021-03-15 |       1 |
+|    103 | Raj        | Mehta     | raj@gmail.com   | 70000.00 | 2020-07-20 |       2 |
+|    104 | Priya      | Singh     | priya@gmail.com | 48000.00 | 2023-02-18 |       3 |
+|    105 | Karan      | Patel     | karan@gmail.com | 62000.00 | 2019-11-05 |       4 |
+|    106 | Sneha      | Gupta     | sneha@gmail.com | 39000.00 | 2022-09-25 |       3 |
++--------+------------+-----------+-----------------+----------+------------+---------+
+6 rows in set (0.02 sec)
+
+
+mysql> insert into projects values(201,"Website Development",150000),(202,"Mobile App",200000)
+    -> ,(203,"Audit System",120000),
+    -> (204,"Marketing Campaign",180000);
+Query OK, 4 rows affected (0.01 sec)
+Records: 4  Duplicates: 0  Warnings: 0
+
+mysql> insert into emp_project values(1,101,201,120),(2,103,202,150),(3,104,203,90),(4,105,204,110),(5,102,201,60),(6,106,203,75);
+Query OK, 6 rows affected (0.01 sec)
+Records: 6  Duplicates: 0  Warnings: 0
+
+mysql> select * from projects;
++------------+---------------------+-----------+
+| project_id | project_name        | budget    |
++------------+---------------------+-----------+
+|        201 | Website Development | 150000.00 |
+|        202 | Mobile App          | 200000.00 |
+|        203 | Audit System        | 120000.00 |
+|        204 | Marketing Campaign  | 180000.00 |
++------------+---------------------+-----------+
+4 rows in set (0.00 sec)
+
+mysql> select * from emp_project;
++----+--------+------------+--------------+
+| id | emp_id | project_id | hours_worked |
++----+--------+------------+--------------+
+|  1 |    101 |        201 |          120 |
+|  2 |    103 |        202 |          150 |
+|  3 |    104 |        203 |           90 |
+|  4 |    105 |        204 |          110 |
+|  5 |    102 |        201 |           60 |
+|  6 |    106 |        203 |           75 |
++----+--------+------------+--------------+
+
+ #ans 1
+mysql> select * from employees where salary>50000;
++--------+------------+-----------+-----------------+----------+------------+---------+
+| emp_id | first_name | last_name | email           | salary   | hire_date  | dept_id |
++--------+------------+-----------+-----------------+----------+------------+---------+
+|    102 | Neha       | Verma     | neha@gmail.com  | 55000.00 | 2021-03-15 |       1 |
+|    103 | Raj        | Mehta     | raj@gmail.com   | 70000.00 | 2020-07-20 |       2 |
+|    105 | Karan      | Patel     | karan@gmail.com | 62000.00 | 2019-11-05 |       4 |
++--------+------------+-----------+-----------------+----------+------------+---------+
+
+#ans 2
+mysql> select * from employees where hire_date<'2021-12-31';
++--------+------------+-----------+-----------------+----------+------------+---------+
+| emp_id | first_name | last_name | email           | salary   | hire_date  | dept_id |
++--------+------------+-----------+-----------------+----------+------------+---------+
+|    102 | Neha       | Verma     | neha@gmail.com  | 55000.00 | 2021-03-15 |       1 |
+|    103 | Raj        | Mehta     | raj@gmail.com   | 70000.00 | 2020-07-20 |       2 |
+|    105 | Karan      | Patel     | karan@gmail.com | 62000.00 | 2019-11-05 |       4 |
++--------+------------+-----------+-----------------+----------+------------+---------+
+
+#ans 3
+SELECT e.*
+    -> FROM Employees e
+    -> INNER JOIN Departments d
+    -> ON e.dept_id = d.dept_id
+    -> WHERE d.dept_name = 'IT';
++--------+------------+-----------+----------------+----------+------------+---------+
+| emp_id | first_name | last_name | email          | salary   | hire_date  | dept_id |
++--------+------------+-----------+----------------+----------+------------+---------+
+|    101 | AMIT       | SHARMA    | amit@gmail.com | 45000.00 | 2022-01-10 |       2 |
+|    103 | Raj        | Mehta     | raj@gmail.com  | 70000.00 | 2020-07-20 |       2 |
++--------+------------+-----------+----------------+----------+------------+---------+
+
+#ans 4
+ update employees set salary=salary + salary*0.1 where salary<50000;
+Query OK, 3 rows affected (0.02 sec)
+Rows matched: 3  Changed: 3  Warnings: 0
+
+mysql> select * from employees;
++--------+------------+-----------+-----------------+----------+------------+---------+
+| emp_id | first_name | last_name | email           | salary   | hire_date  | dept_id |
++--------+------------+-----------+-----------------+----------+------------+---------+
+|    101 | AMIT       | SHARMA    | amit@gmail.com  | 49500.00 | 2022-01-10 |       2 |
+|    102 | Neha       | Verma     | neha@gmail.com  | 55000.00 | 2021-03-15 |       1 |
+|    103 | Raj        | Mehta     | raj@gmail.com   | 70000.00 | 2020-07-20 |       2 |
+|    104 | Priya      | Singh     | priya@gmail.com | 52800.00 | 2023-02-18 |       3 |
+|    105 | Karan      | Patel     | karan@gmail.com | 62000.00 | 2019-11-05 |       4 |
+|    106 | Sneha      | Gupta     | sneha@gmail.com | 42900.00 | 2022-09-25 |       3 |
++--------+------------+-----------+-----------------+----------+------------+---------+
+
+#ans 5
+select * from employees;
++--------+------------+-----------+-----------------+----------+------------+---------+
+| emp_id | first_name | last_name | email           | salary   | hire_date  | dept_id |
++--------+------------+-----------+-----------------+----------+------------+---------+
+|    101 | AMIT       | SHARMA    | amit@gmail.com  | 49500.00 | 2022-01-10 |       2 |
+|    102 | Neha       | Verma     | neha@gmail.com  | 55000.00 | 2021-03-15 |       1 |
+|    103 | Raj        | Mehta     | raj@gmail.com   | 70000.00 | 2020-07-20 |       2 |
+|    104 | Priya      | Singh     | priya@gmail.com | 52800.00 | 2023-02-18 |       3 |
+|    105 | Karan      | Patel     | karan@gmail.com | 62000.00 | 2019-11-05 |       4 |
+|    106 | Sneha      | Gupta     | sneha@gmail.com | 42900.00 | 2022-09-25 |       3 |
++--------+------------+-----------+-----------------+----------+------------+---------+
+6 rows in set (0.00 sec)
+
+mysql> update departments set dept_name='HR' where location='Chennai';
+Query OK, 0 rows affected (0.00 sec)
+Rows matched: 0  Changed: 0  Warnings: 0
+
+mysql> select * from departments;
++---------+-----------+----------+
+| dept_id | dept_name | location |
++---------+-----------+----------+
+|       1 | HR        | DELHI    |
+|       2 | IT        | MUMBAI   |
+|       3 | FINANCE   | PUNE     |
+|       4 | MARKETING | BANGLORE |
++---------+-----------+----------+
+
+#ans 6
+delete from employees where salary <40000;
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> select * from employees;
++--------+------------+-----------+-----------------+----------+------------+---------+
+| emp_id | first_name | last_name | email           | salary   | hire_date  | dept_id |
++--------+------------+-----------+-----------------+----------+------------+---------+
+|    101 | AMIT       | SHARMA    | amit@gmail.com  | 49500.00 | 2022-01-10 |       2 |
+|    102 | Neha       | Verma     | neha@gmail.com  | 55000.00 | 2021-03-15 |       1 |
+|    103 | Raj        | Mehta     | raj@gmail.com   | 70000.00 | 2020-07-20 |       2 |
+|    104 | Priya      | Singh     | priya@gmail.com | 52800.00 | 2023-02-18 |       3 |
+|    105 | Karan      | Patel     | karan@gmail.com | 62000.00 | 2019-11-05 |       4 |
+|    106 | Sneha      | Gupta     | sneha@gmail.com | 42900.00 | 2022-09-25 |       3 |
++--------+------------+-----------+-----------------+----------+------------+---------+
+
+#ans 7
+ DELETE FROM Departments where dept_id=4;
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> select * from employee_project;
++----+--------+------------+--------------+
+| id | emp_id | project_id | hours_worked |
++----+--------+------------+--------------+
+|  1 |    101 |        201 |          120 |
+|  2 |    103 |        202 |          150 |
+|  3 |    104 |        203 |           90 |
+|  5 |    102 |        201 |           60 |
+|  6 |    106 |        203 |           75 |
++----+--------+------------+--------------+
+#ans 8
+ alter table employees add column phone varchar(15);
+Query OK, 0 rows affected (0.04 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> desc employees;
++------------+---------------+------+-----+---------+-------+
+| Field      | Type          | Null | Key | Default | Extra |
++------------+---------------+------+-----+---------+-------+
+| emp_id     | int           | NO   | PRI | NULL    |       |
+| first_name | varchar(50)   | NO   |     | NULL    |       |
+| last_name  | varchar(50)   | YES  |     | NULL    |       |
+| email      | varchar(100)  | YES  | UNI | NULL    |       |
+| salary     | decimal(10,2) | YES  |     | NULL    |       |
+| hire_date  | date          | YES  |     | NULL    |       |
+| dept_id    | int           | YES  | MUL | NULL    |       |
+| phone      | varchar(15)   | YES  |     | NULL    |       |
++------------+---------------+------+-----+---------+-------+
+
+#ans 9
+ alter table employees modify column salary decimal(12,2);
+Query OK, 5 rows affected (0.07 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> desc employees;
++------------+---------------+------+-----+---------+-------+
+| Field      | Type          | Null | Key | Default | Extra |
++------------+---------------+------+-----+---------+-------+
+| emp_id     | int           | NO   | PRI | NULL    |       |
+| first_name | varchar(50)   | NO   |     | NULL    |       |
+| last_name  | varchar(50)   | YES  |     | NULL    |       |
+| email      | varchar(100)  | YES  | UNI | NULL    |       |
+| salary     | decimal(12,2) | YES  |     | NULL    |       |
+| hire_date  | date          | YES  |     | NULL    |       |
+| dept_id    | int           | YES  | MUL | NULL    |       |
+| phone      | varchar(15)   | YES  |     | NULL    |       |
++------------+---------------+------+-----+---------+-------+
+#ans 10
+alter table employees drop column email;
+Query OK, 0 rows affected (0.09 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+ select * from employees;
++--------+------------+-----------+----------+------------+---------+-------+
+| emp_id | first_name | last_name | salary   | hire_date  | dept_id | phone |
++--------+------------+-----------+----------+------------+---------+-------+
+|    101 | AMIT       | SHARMA    | 49500.00 | 2022-01-10 |       2 | NULL  |
+|    102 | Neha       | Verma     | 55000.00 | 2021-03-15 |       1 | NULL  |
+|    103 | Raj        | Mehta     | 70000.00 | 2020-07-20 |       2 | NULL  |
+|    104 | Priya      | Singh     | 52800.00 | 2023-02-18 |       3 | NULL  |
+|    106 | Sneha      | Gupta     | 42900.00 | 2022-09-25 |       3 | NULL  |
++--------+------------+-----------+----------+------------+---------+-------+
+#ans 11
+select departments.dept_name, avg(employees.salary) as 'Average salary' from employees join departments on employees.dept_id= departments.dept_id group by departments.dept_name;
++-----------+----------------+
+| dept_name | Average salary |
++-----------+----------------+
+| IT        |   59750.000000 |
+| HR        |   55000.000000 |
+| FINANCE   |   47850.000000 |
++-----------+----------------+
+#ans 12
+ select departments.dept_name, count(employees.emp_id) as 'total_emp' from employees left join departments on departments.dept_id=employees.dept_id group by departments.dept_name;
++-----------+-----------+
+| dept_name | total_emp |
++-----------+-----------+
+| HR        |         1 |
+| IT        |         2 |
+| FINANCE   |         2 |
++-----------+-----------+
++---------+-----------+
+#ans 13
+select departments.dept_name, count(employees.emp_id) as 'total_emp' from employees left join departments on departments.dept_id=employees.dept_id group by departments.dept_name having count(employees.emp_id)>1;
++-----------+-----------+
+| dept_name | total_emp |
++-----------+-----------+
+| IT        |         2 |
+| FINANCE   |         2 |
++-----------+-----------+
+
+#ans 14
+select projects.project_name, sum(hours_worked) as 'total_hours' from projects join employee_project on projects.project_id= employee_project.project_id group by projects.project_name having sum(hours_worked)>100;
++---------------------+-------------+
+| project_name        | total_hours |
++---------------------+-------------+
+| Website Development |         180 |
+| Mobile App          |         150 |
+| Audit System        |         165 |
++---------------------+-------------+
+#ans 15
+select employees.first_name, employees.salary,departments.dept_name from employees inner join departments ON employees.dept_id=departments.dept_id ;
++------------+----------+-----------+
+| first_name | salary   | dept_name |
++------------+----------+-----------+
+| AMIT       | 49500.00 | IT        |
+| Neha       | 55000.00 | HR        |
+| Raj        | 70000.00 | IT        |
+| Priya      | 52800.00 | FINANCE   |
+| Sneha      | 42900.00 | FINANCE   |
++------------+----------+-----------+
+
+#ans 16
+SELECT EMPLOYEES.FIRST_NAME, PROJECTS.PROJECT_NAME  FROM EMPLOYEES LEFT JOIN EMPLOYEE_PROJECT ON EMPLOYEES.EMP_ID=EMPLOYEE_PROJECT.EMP_ID LEFT JOIN PROJECTS ON EMPLOYEE_PROJECT.PROJECT_ID=PROJECTS.PROJECT_ID;
++------------+---------------------+
+| FIRST_NAME | PROJECT_NAME        |
++------------+---------------------+
+| AMIT       | Website Development |
+| Neha       | Website Development |
+| Raj        | Mobile App          |
+| Priya      | Audit System        |
+| Sneha      | Audit System        |
++------------+---------------------+
+
+#ans 17
+
+mysql> SELECT PROJECTS.PROJECT_NAME, EMPLOYEES.FIRST_NAME FROM EMPLOYEES RIGHT JOIN EMPLOYEE_PROJECT ON EMPLOYEES.EMP_ID=EMPLOYEE_PROJECT.EMP_ID RIGHT JOIN PROJECTS ON EMPLOYEE_PROJECT.PROJECT_ID=PROJECTS.PROJECT_ID;
++---------------------+------------+
+| PROJECT_NAME        | FIRST_NAME |
++---------------------+------------+
+| Website Development | AMIT       |
+| Website Development | Neha       |
+| Mobile App          | Raj        |
+| Audit System        | Priya      |
+| Audit System        | Sneha      |
+| Marketing Campaign  | NULL       |
++---------------------+------------+
+#ans 18
+SELECT * FROM EMPLOYEES CROSS JOIN PROJECTS;
++--------+------------+-----------+----------+------------+---------+-------+------------+---------------------+-----------+
+| emp_id | first_name | last_name | salary   | hire_date  | dept_id | phone | project_id | project_name        | budget    |
++--------+------------+-----------+----------+------------+---------+-------+------------+---------------------+-----------+
+|    101 | AMIT       | SHARMA    | 49500.00 | 2022-01-10 |       2 | NULL  |        204 | Marketing Campaign  | 180000.00 |
+|    101 | AMIT       | SHARMA    | 49500.00 | 2022-01-10 |       2 | NULL  |        203 | Audit System        | 120000.00 |
+|    101 | AMIT       | SHARMA    | 49500.00 | 2022-01-10 |       2 | NULL  |        202 | Mobile App          | 200000.00 |
+|    101 | AMIT       | SHARMA    | 49500.00 | 2022-01-10 |       2 | NULL  |        201 | Website Development | 150000.00 |
+|    102 | Neha       | Verma     | 55000.00 | 2021-03-15 |       1 | NULL  |        204 | Marketing Campaign  | 180000.00 |
+|    102 | Neha       | Verma     | 55000.00 | 2021-03-15 |       1 | NULL  |        203 | Audit System        | 120000.00 |
+|    102 | Neha       | Verma     | 55000.00 | 2021-03-15 |       1 | NULL  |        202 | Mobile App          | 200000.00 |
+|    102 | Neha       | Verma     | 55000.00 | 2021-03-15 |       1 | NULL  |        201 | Website Development | 150000.00 |
+|    103 | Raj        | Mehta     | 70000.00 | 2020-07-20 |       2 | NULL  |        204 | Marketing Campaign  | 180000.00 |
+|    103 | Raj        | Mehta     | 70000.00 | 2020-07-20 |       2 | NULL  |        203 | Audit System        | 120000.00 |
+|    103 | Raj        | Mehta     | 70000.00 | 2020-07-20 |       2 | NULL  |        202 | Mobile App          | 200000.00 |
+|    103 | Raj        | Mehta     | 70000.00 | 2020-07-20 |       2 | NULL  |        201 | Website Development | 150000.00 |
+|    104 | Priya      | Singh     | 52800.00 | 2023-02-18 |       3 | NULL  |        204 | Marketing Campaign  | 180000.00 |
+|    104 | Priya      | Singh     | 52800.00 | 2023-02-18 |       3 | NULL  |        203 | Audit System        | 120000.00 |
+|    104 | Priya      | Singh     | 52800.00 | 2023-02-18 |       3 | NULL  |        202 | Mobile App          | 200000.00 |
+|    104 | Priya      | Singh     | 52800.00 | 2023-02-18 |       3 | NULL  |        201 | Website Development | 150000.00 |
+|    106 | Sneha      | Gupta     | 42900.00 | 2022-09-25 |       3 | NULL  |        204 | Marketing Campaign  | 180000.00 |
+|    106 | Sneha      | Gupta     | 42900.00 | 2022-09-25 |       3 | NULL  |        203 | Audit System        | 120000.00 |
+|    106 | Sneha      | Gupta     | 42900.00 | 2022-09-25 |       3 | NULL  |        202 | Mobile App          | 200000.00 |
+|    106 | Sneha      | Gupta     | 42900.00 | 2022-09-25 |       3 | NULL  |        201 | Website Development | 150000.00 |
++--------+------------+-----------+----------+------------+---------+-------+------------+---------------------+-----------+
+#ans 19
+
+mysql> SELECT * FROM EMPLOYEES ORDER BY SALARY DESC LIMIT 3;
++--------+------------+-----------+----------+------------+---------+-------+
+| emp_id | first_name | last_name | salary   | hire_date  | dept_id | phone |
++--------+------------+-----------+----------+------------+---------+-------+
+|    103 | Raj        | Mehta     | 70000.00 | 2020-07-20 |       2 | NULL  |
+|    102 | Neha       | Verma     | 55000.00 | 2021-03-15 |       1 | NULL  |
+|    104 | Priya      | Singh     | 52800.00 | 2023-02-18 |       3 | NULL  |
++--------+------------+-----------+----------+------------+---------+-------+
+#ans 20
+SELECT DEPARTMENTS.DEPT_NAME, SUM(EMPLOYEES.SALARY) AS 'TOTAL_SALARY' FROM EMPLOYEES JOIN DEPARTMENTS ON EMPLOYEES.DEPT_ID=DEPARTMENTS.DEPT_ID GROUP BY DEPARTMENTS.DEPT_NAME ORDER BY TOTAL_SALARY DESC LIMIT 1;
++-----------+--------------+
+| DEPT_NAME | TOTAL_SALARY |
++-----------+--------------+
+| IT        |    119500.00 |
++-----------+--------------+
+#ans 21
+ SELECT EMPLOYEES.FIRST_NAME, SUM(EMPLOYEE_PROJECT.HOURS_WORKED) AS 'TOTAL_HOURS' FROM EMPLOYEES JOIN EMPLOYEE_PROJECT ON EMPLOYEES.EMP_ID=EMPLOYEE_PROJECT.EMP_ID GROUP BY EMPLOYEES.FIRST_NAME ORDER BY TOTAL_HOURS DESC LIMIT 1;
++------------+-------------+
+| FIRST_NAME | TOTAL_HOURS |
++------------+-------------+
+| Raj        |         150 |
++------------+-------------+
